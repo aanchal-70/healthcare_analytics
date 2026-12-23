@@ -1,0 +1,50 @@
+// Create these measures individually in Power BI Desktop.
+// Import powerbi/Encounters_Analyzed.csv as Encounters, along with Patients,
+// Departments, Calendar and BedCensus from data/. See Setup.md for relationships.
+
+// Patient encounters
+Total Admissions = COUNTROWS(Encounters)
+
+Unique Patients = DISTINCTCOUNT(Encounters[PatientID])
+
+Average Length of Stay (Days) = AVERAGE(Encounters[LengthOfStayDays])
+
+Emergency Admissions =
+CALCULATE([Total Admissions], Encounters[AdmissionType] = "Emergency")
+
+// Quality indicator (project-specific, flags calculated in SQL over complete patient history)
+Eligible Discharges = SUM(Encounters[ReadmissionEligible])
+
+Readmissions within 30 Days = SUM(Encounters[Readmitted30Days])
+
+30-Day Readmission Rate = DIVIDE([Readmissions within 30 Days], [Eligible Discharges])
+
+// Occupancy is based on census dates, not admission date.
+Occupied Bed-Days = SUM(BedCensus[OccupiedBeds])
+
+Staffed Bed-Days = SUM(BedCensus[StaffedBeds])
+
+Bed Occupancy Rate = DIVIDE([Occupied Bed-Days], [Staffed Bed-Days])
+
+// Gross billing, not collections or net revenue
+Gross Billed INR = SUM(Encounters[BilledAmountINR])
+
+Average Bill per Encounter = DIVIDE([Gross Billed INR], [Total Admissions])
+
+Covered Charges INR = SUM(Encounters[InsurerShareINR])
+
+Patient Responsibility INR = SUM(Encounters[PatientResponsibilityINR])
+
+Covered Share = DIVIDE([Covered Charges INR], [Gross Billed INR])
+
+Billing Reconciliation =
+[Gross Billed INR] - [Covered Charges INR] - [Patient Responsibility INR]
+
+// Calculated column in Patients (not a measure)
+Age Group =
+SWITCH(TRUE(),
+    Patients[AgeAtStartOf2025] < 35, "18–34",
+    Patients[AgeAtStartOf2025] < 50, "35–49",
+    Patients[AgeAtStartOf2025] < 65, "50–64",
+    "65+"
+)

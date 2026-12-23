@@ -1,0 +1,7 @@
+{
+  "name": "Hospital Analytics - Navy & Teal",
+  "dataColors": ["#087F82", "#467BB0", "#B5652B", "#7275A1", "#31576E", "#6D9F93"],
+  "background": "#F2F5F6",
+  "foreground": "#183341",
+  "tableAccent": "#087F82"
+}
