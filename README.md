@@ -37,8 +37,7 @@ Open the generated dashboard locally. Open healthcare.sqlite in a SQLite client 
 For GitHub Pages, upload the contents of this project to the root of a GitHub repository and enable Pages from the main branch/root folder.
 
 ## Findings
-
-Read [the findings report](docs/Findings.md) for validated metrics, department comparisons, investigation priorities and limitations. See [the data dictionary](docs/Data_Dictionary.md) for table grains, units and project-specific KPI definitions. [Power BI setup](powerbi/Setup.md) describes how to reproduce the dashboard with the prepared measures.
+Read [the findings report](./Findings.md) for validated metrics, department comparisons, investigation priorities and limitations. See [the data dictionary](./Data_Dictionary.md) for table grains, units and project-specific KPI definitions. [Power BI setup](./Setup.md) describes how to reproduce the dashboard with the prepared measures.
 
 ## Ethics and limitations
 
